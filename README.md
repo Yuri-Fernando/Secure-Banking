@@ -232,7 +232,7 @@ dotnet build src/MauiSecureBanking/MauiSecureBanking.csproj -f net10.0-ios
 | Ambiente | Testes | Build Android | Build iOS |
 |---|---|---|---|
 | Windows 11 (local) | ✅ verificado | ✅ verificado | ❌ não aplicável |
-| Linux (GitHub Actions) | job `test-domain-security` | job `build-android` | — |
+| Linux (GitHub Actions) | ✅ job `test-domain-security` | ✅ job `build-android` (CI verde) | — (TFM iOS só fora do Linux) |
 | macOS | não verificado | não verificado | não verificado |
 
 > Em pasta sincronizada (Google Drive/OneDrive), compile em diretório local: `bin/`/`obj/` geram milhares de
