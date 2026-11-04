@@ -1,0 +1,17 @@
+**/bin/
+**/obj/
+.vs/
+.idea/
+*.user
+*.suo
+.DS_Store
+*.p12
+*.pfx
+*.mobileprovision
+*.keystore
+*.jks
+*.env
+secrets.json
+appsettings.Production.json
+TestResults/
+coverage/

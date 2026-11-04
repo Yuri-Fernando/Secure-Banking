@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiSecureBanking.Views.DashboardPage"
+             Title="Visão geral"
+             BackgroundColor="{StaticResource Bg}">
+  <RefreshView Command="{Binding RefreshCommand}" IsRefreshing="{Binding IsRefreshing}">
+    <ScrollView>
+      <VerticalStackLayout Padding="22,36,22,44" Spacing="22">
+        <VerticalStackLayout Spacing="5">
+          <Label Text="SECURE BANKING LAB" Style="{StaticResource SmallLabel}" SemanticProperties.HeadingLevel="Level1" />
+          <Label Text="Conta empresarial" FontSize="27" FontAttributes="Bold" />
+          <Label Text="Ambiente de demonstração · dados fictícios" Style="{StaticResource SmallLabel}" />
+        </VerticalStackLayout>
+
+        <ContentView ControlTemplate="{StaticResource FinanceCard}">
+          <VerticalStackLayout Spacing="12">
+            <Label Text="Saldo disponível" Style="{StaticResource SmallLabel}" />
+            <Label Text="{Binding DisplayBalance}" FontSize="33" FontAttributes="Bold"
+                   SemanticProperties.Description="Saldo disponível, oculto até solicitação do usuário" />
+            <Button Text="{Binding BalanceActionLabel}" Command="{Binding ToggleBalanceCommand}"
+                    Style="{StaticResource SecondaryButton}" HorizontalOptions="Start"
+                    AutomationId="BalanceVisibilityToggle" />
+          </VerticalStackLayout>
+        </ContentView>
+
+        <VerticalStackLayout Spacing="12">
+          <Label Text="Operações" FontAttributes="Bold" FontSize="20" />
+          <Label Text="Destinatário fictício" Style="{StaticResource SmallLabel}" />
+          <Entry Text="{Binding Recipient}" Placeholder="Nome do destinatário"
+                 BackgroundColor="{StaticResource Surface}" TextColor="{StaticResource TextPrimary}"
+                 AutomationId="PixRecipientEntry" />
+          <Label Text="Valor (R$)" Style="{StaticResource SmallLabel}" />
+          <Entry Text="{Binding AmountInput}" Keyboard="Numeric" Placeholder="25,00"
+                 BackgroundColor="{StaticResource Surface}" TextColor="{StaticResource TextPrimary}"
+                 AutomationId="PixAmountEntry" />
+          <Button Text="Simular transferência Pix" Command="{Binding SimulatePixCommand}"
+                  Style="{StaticResource PrimaryButton}" AutomationId="SimulatePixButton" />
+          <Label Text="{Binding Status}" Style="{StaticResource SmallLabel}"
+                 AutomationId="DemoStatus" />
+        </VerticalStackLayout>
+
+        <ContentView ControlTemplate="{StaticResource FinanceCard}">
+          <VerticalStackLayout Spacing="16">
+            <Label Text="Últimas movimentações" FontSize="19" FontAttributes="Bold"
+                   SemanticProperties.HeadingLevel="Level2" />
+            <VerticalStackLayout BindableLayout.ItemsSource="{Binding Transactions}" Spacing="14">
+              <BindableLayout.ItemTemplate>
+                <DataTemplate>
+                  <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12" RowDefinitions="Auto,Auto">
+                    <Label Grid.Row="0" Grid.Column="0" Text="{Binding Description}" FontSize="14" />
+                    <Label Grid.Row="1" Grid.Column="0" Text="{Binding Date}" Style="{StaticResource SmallLabel}" />
+                    <Label Grid.Row="0" Grid.Column="1" Grid.RowSpan="2" VerticalOptions="Center"
+                           Text="{Binding Amount}" FontAttributes="Bold" FontSize="14" />
+                  </Grid>
+                </DataTemplate>
+              </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+          </VerticalStackLayout>
+        </ContentView>
+        <Label Text="Protótipo educacional, sem Pix real, autenticação bancária ou publicação em loja."
+               Style="{StaticResource SmallLabel}" />
+      </VerticalStackLayout>
+    </ScrollView>
+  </RefreshView>
+</ContentPage>

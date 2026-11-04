@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+  <Style TargetType="ContentPage">
+    <Setter Property="BackgroundColor" Value="{StaticResource Bg}" />
+  </Style>
+  <Style TargetType="Label">
+    <Setter Property="TextColor" Value="{StaticResource TextPrimary}" />
+    <Setter Property="FontSize" Value="15" />
+  </Style>
+  <Style x:Key="SmallLabel" TargetType="Label">
+    <Setter Property="FontSize" Value="13" />
+    <Setter Property="TextColor" Value="{StaticResource TextMuted}" />
+  </Style>
+  <Style x:Key="PrimaryButton" TargetType="Button">
+    <Setter Property="TextColor" Value="{StaticResource Bg}" />
+    <Setter Property="BackgroundColor" Value="{StaticResource Accent}" />
+    <Setter Property="CornerRadius" Value="14" />
+    <Setter Property="FontAttributes" Value="Bold" />
+    <Setter Property="HeightRequest" Value="52" />
+  </Style>
+  <Style x:Key="SecondaryButton" TargetType="Button">
+    <Setter Property="TextColor" Value="{StaticResource Accent}" />
+    <Setter Property="BackgroundColor" Value="{StaticResource Surface}" />
+    <Setter Property="BorderColor" Value="{StaticResource BorderSubtle}" />
+    <Setter Property="BorderWidth" Value="1" />
+    <Setter Property="CornerRadius" Value="14" />
+  </Style>
+  <ControlTemplate x:Key="FinanceCard">
+    <Border BackgroundColor="{StaticResource Surface}"
+            Stroke="{StaticResource BorderSubtle}"
+            StrokeThickness="1" Padding="20"
+            StrokeShape="RoundRectangle 20">
+      <ContentPresenter />
+    </Border>
+  </ControlTemplate>
+</ResourceDictionary>
