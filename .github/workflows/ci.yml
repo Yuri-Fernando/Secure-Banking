@@ -25,7 +25,7 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '10.0.x'
-      - name: Install Android workload
-        run: dotnet workload install android
+      - name: Install MAUI Android workload
+        run: dotnet workload install maui-android
       - name: Build MAUI app for Android (compiles XAML; does not run on a device)
         run: dotnet build src/MauiSecureBanking/MauiSecureBanking.csproj -f net10.0-android -c Debug
