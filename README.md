@@ -60,19 +60,28 @@ credenciais · testabilidade de ViewModels e serviços · modelagem de ameaças 
 
 ## 🏗️ Arquitetura
 
-```text
-XAML DashboardPage
-    ↓ Binding
-DashboardViewModel
-    ↓ IBankingService
-DemoBankingService ──► MauiSecureBanking.Core (modelos e regras Pix)
-
-Trilha de integração (desacoplada da demo, não conectada à UI):
-ISecureStorage → SecureStorageTokenVault → AuthenticatedBankingApi
-                                               ↓
-                                   PinnedApiClientFactory
-                                               ↓
-                                        HTTPS / TLS / SPKI
+```mermaid
+flowchart TB
+    subgraph demo["Demo (ligada à UI)"]
+        x["XAML DashboardPage"]
+        vm["DashboardViewModel"]
+        ds["DemoBankingService"]
+        core["MauiSecureBanking.Core<br/>modelos e regras Pix"]
+    end
+    subgraph integ["Trilha de integração (não conectada à UI)"]
+        ss["ISecureStorage"]
+        tv["SecureStorageTokenVault"]
+        ab["AuthenticatedBankingApi"]
+        pf["PinnedApiClientFactory"]
+        tls["HTTPS / TLS / SPKI"]
+    end
+    x -->|"Binding"| vm
+    vm -->|"IBankingService"| ds
+    ds --> core
+    ss --> tv
+    tv --> ab
+    ab --> pf
+    pf --> tls
 ```
 
 | Módulo | Função | Teste |
@@ -94,8 +103,19 @@ ISecureStorage → SecureStorageTokenVault → AuthenticatedBankingApi
 4. `SimulatePixCommand` converte o valor, chama `SendPixAsync`; `PixRules` valida e `DemoBankingService` debita sob mutex.
 5. O resultado vira mensagem de status ("SIMULADO. Nenhum dinheiro foi enviado.") e a lista é recarregada.
 
-```text
-entrada do usuário → ViewModel → IBankingService → PixRules → saldo/transação in-memory → status + refresh
+```mermaid
+flowchart LR
+    n0["Entrada do usuário"]
+    n1["ViewModel"]
+    n2["IBankingService"]
+    n3["PixRules"]
+    n4["Saldo/transação<br/>in-memory"]
+    n5["Status + refresh"]
+    n0 --> n1
+    n1 --> n2
+    n2 --> n3
+    n3 --> n4
+    n4 --> n5
 ```
 
 ---
@@ -169,15 +189,22 @@ de token, separação UI/serviço/domínio testável. Não é um produto.
 
 ## 🔭 Visão de Longo Prazo
 
-```text
-demo sintética (hoje)
-    ↓ build iOS + execução em emulador/dispositivo
-app verificado em plataformas
-    ↓ OAuth2/OIDC + PKCE, mock API versionada, TLS staging
-integração ponta a ponta
-    ↓ testes MASVS dinâmicos, rotação de pin testada
-postura de segurança medida
+```mermaid
+flowchart TB
+    n0["Demo sintética (hoje)"]
+    n1["App verificado em plataformas"]
+    n2["Integração ponta a ponta"]
+    n3["Postura de segurança medida"]
+    n0 -->|"build iOS + emulador/dispositivo"| n1
+    n1 -->|"OAuth2/OIDC + PKCE · mock API · TLS"| n2
+    n2 -->|"MASVS dinâmicos · rotação de pin"| n3
 ```
+
+| Passo | Detalhe |
+|---|---|
+| Demo → plataformas | Build iOS + execução em emulador/dispositivo |
+| Plataformas → integração | OAuth2/OIDC + PKCE, mock API versionada, TLS staging |
+| Integração → postura | Testes MASVS dinâmicos, rotação de pin testada |
 
 ---
 
