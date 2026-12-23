@@ -63,25 +63,20 @@ credenciais · testabilidade de ViewModels e serviços · modelagem de ameaças 
 ```mermaid
 flowchart TB
     subgraph demo["Demo (ligada à UI)"]
+        direction LR
         x["XAML DashboardPage"]
         vm["DashboardViewModel"]
         ds["DemoBankingService"]
         core["MauiSecureBanking.Core<br/>modelos e regras Pix"]
     end
     subgraph integ["Trilha de integração (não conectada à UI)"]
+        direction LR
         ss["ISecureStorage"]
         tv["SecureStorageTokenVault"]
         ab["AuthenticatedBankingApi"]
         pf["PinnedApiClientFactory"]
         tls["HTTPS / TLS / SPKI"]
     end
-    x -->|"Binding"| vm
-    vm -->|"IBankingService"| ds
-    ds --> core
-    ss --> tv
-    tv --> ab
-    ab --> pf
-    pf --> tls
 ```
 
 | Módulo | Função | Teste |
@@ -270,15 +265,20 @@ dotnet build src/MauiSecureBanking/MauiSecureBanking.csproj -f net10.0-ios
 ## 📁 Estrutura do repositório
 
 ```text
-src/
-├─ MauiSecureBanking/            # app MAUI (Android/iOS): Views, ViewModels, Services, Security
-├─ MauiSecureBanking.Core/       # modelos, regras Pix, SpkiPinValidator (sem dependência de UI)
-tests/MauiSecureBanking.Core.Tests/   # xUnit (10 testes)
-docs/                            # SECURITY, MIGRATION, TEST_MATRIX
-.github/workflows/ci.yml         # testes + build Android
+Secure-Banking/
+├── src/
+│   ├── MauiSecureBanking/       # app MAUI (Android e iOS)
+│   │   ├── Views/ · ViewModels/ # telas e lógica de apresentação
+│   │   ├── Services/ · Security/  # serviços e proteção no dispositivo
+│   │   └── Platforms/ · Resources/  # código por plataforma, ícones e estilos
+│   └── MauiSecureBanking.Core/  # modelos, regras Pix e SpkiPinValidator, sem UI
+├── tests/                       # MauiSecureBanking.Core.Tests: xUnit (10 testes)
+├── docs/                        # SECURITY, MIGRATION e TEST_MATRIX
+├── .github/workflows/           # ci.yml: testes e build Android
+└── LICENSE · README.md
 ```
 
-Não versionado: `bin/`, `obj/`, keystores, certificados, `.env`, `secrets.json` (ver [.gitignore](.gitignore)).
+Não versionado (ver [`.gitignore`](.gitignore)): `bin/`, `obj/`, keystores, certificados, `.env` e `secrets.json`.
 
 ---
 
