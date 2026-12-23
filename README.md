@@ -64,19 +64,14 @@ credenciais · testabilidade de ViewModels e serviços · modelagem de ameaças 
 flowchart TB
     subgraph demo["Demo (ligada à UI)"]
         direction LR
-        x["XAML DashboardPage"]
-        vm["DashboardViewModel"]
-        ds["DemoBankingService"]
-        core["MauiSecureBanking.Core<br/>modelos e regras Pix"]
+        x["XAML<br/>DashboardPage"] ~~~ vm["DashboardViewModel"] ~~~ ds["DemoBankingService"] ~~~ core["MauiSecureBanking.Core<br/>modelos e regras Pix"]
     end
     subgraph integ["Trilha de integração (não conectada à UI)"]
         direction LR
-        ss["ISecureStorage"]
-        tv["SecureStorageTokenVault"]
-        ab["AuthenticatedBankingApi"]
-        pf["PinnedApiClientFactory"]
-        tls["HTTPS / TLS / SPKI"]
+        ss["ISecureStorage"] ~~~ tv["SecureStorage<br/>TokenVault"] ~~~ ab["Authenticated<br/>BankingApi"]
+        pf["PinnedApi<br/>ClientFactory"] ~~~ tls["HTTPS / TLS / SPKI"]
     end
+    demo ~~~ integ
 ```
 
 | Módulo | Função | Teste |
@@ -185,14 +180,10 @@ de token, separação UI/serviço/domínio testável. Não é um produto.
 ## 🔭 Visão de Longo Prazo
 
 ```mermaid
-flowchart TB
-    n0["Demo sintética (hoje)"]
-    n1["App verificado em plataformas"]
-    n2["Integração ponta a ponta"]
-    n3["Postura de segurança medida"]
-    n0 -->|"build iOS + emulador/dispositivo"| n1
-    n1 -->|"OAuth2/OIDC + PKCE · mock API · TLS"| n2
-    n2 -->|"MASVS dinâmicos · rotação de pin"| n3
+flowchart LR
+    n0["Demo sintética<br/>(hoje)"] -->|"build iOS +<br/>dispositivo"| n1["App verificado<br/>em plataformas"]
+    n1 -->|"OAuth2/OIDC + PKCE<br/>mock API · TLS"| n2["Integração<br/>ponta a ponta"]
+    n2 -->|"MASVS dinâmicos<br/>rotação de pin"| n3["Postura de<br/>segurança medida"]
 ```
 
 | Passo | Detalhe |
@@ -267,14 +258,14 @@ dotnet build src/MauiSecureBanking/MauiSecureBanking.csproj -f net10.0-ios
 ```text
 Secure-Banking/
 ├── src/
-│   ├── MauiSecureBanking/       # app MAUI (Android e iOS)
-│   │   ├── Views/ · ViewModels/ # telas e lógica de apresentação
-│   │   ├── Services/ · Security/  # serviços e proteção no dispositivo
+│   ├── MauiSecureBanking/           # app MAUI (Android e iOS)
+│   │   ├── Views/ · ViewModels/     # telas e lógica de apresentação
+│   │   ├── Services/ · Security/    # serviços e proteção no dispositivo
 │   │   └── Platforms/ · Resources/  # código por plataforma, ícones e estilos
-│   └── MauiSecureBanking.Core/  # modelos, regras Pix e SpkiPinValidator, sem UI
-├── tests/                       # MauiSecureBanking.Core.Tests: xUnit (10 testes)
-├── docs/                        # SECURITY, MIGRATION e TEST_MATRIX
-├── .github/workflows/           # ci.yml: testes e build Android
+│   └── MauiSecureBanking.Core/      # modelos, regras Pix e SpkiPinValidator, sem UI
+├── tests/                           # MauiSecureBanking.Core.Tests: xUnit (10 testes)
+├── docs/                            # SECURITY, MIGRATION e TEST_MATRIX
+├── .github/workflows/               # ci.yml: testes e build Android
 └── LICENSE · README.md
 ```
 
